@@ -1,0 +1,109 @@
+<html style="margin:0;padding:0;">
+<div style="background-color:transparent;box-sizing:border-box;--accent:#8BC8EA;">
+  <div style="font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;color:#1A1B1C;padding:4px 2px;box-sizing:border-box;">
+
+    <div style="font-size:13.5px;font-weight:600;margin-bottom:10px;">磁力探测：哪一层开始没回，决定结论是什么</div>
+
+    <div style="border:1px solid rgba(0,0,0,0.08);border-radius:12px;padding:12px;background:rgba(0,0,0,0.025);box-sizing:border-box;">
+
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;">
+        <div style="flex:0 0 44px;font-size:12px;font-weight:600;color:#4A5568;padding-top:2px;">L0</div>
+        <div style="flex:1 1 200px;min-width:0;">
+          <div style="font-size:13px;font-weight:600;">本机地址 / NAT</div>
+          <div style="font-size:12px;color:#6B7280;line-height:1.5;margin-top:2px;">纯本地读取，不发包。落在 10.x / 192.168.x / 172.16–31.x 即认为在 NAT 后。</div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(0,0,0,0.08);margin:8px 0 8px 54px;"></div>
+
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;">
+        <div style="flex:0 0 44px;font-size:12px;font-weight:600;color:#4A5568;padding-top:2px;">L1</div>
+        <div style="flex:1 1 200px;min-width:0;">
+          <div style="font-size:13px;font-weight:600;">普通 TCP 出站</div>
+          <div style="font-size:12px;color:#6B7280;line-height:1.5;margin-top:2px;">排除“整个网都不通”。不通就直接收工，不往下测。</div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(0,0,0,0.08);margin:8px 0 8px 54px;"></div>
+
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;">
+        <div style="flex:0 0 44px;font-size:12px;font-weight:600;color:#4A5568;padding-top:2px;">L2</div>
+        <div style="flex:1 1 200px;min-width:0;">
+          <div style="font-size:13px;font-weight:600;">UDP Tracker　<span style="font-size:11.5px;font-weight:400;color:#6B7280;">4 个端点</span></div>
+          <div style="font-size:12px;color:#6B7280;line-height:1.5;margin-top:2px;">有一个回应就算这层通。旧版只测 1 个，节点自己挂了就被误判成封网。</div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(0,0,0,0.08);margin:8px 0 8px 54px;"></div>
+
+      <div style="display:flex;align-items:flex-start;gap:10px;">
+        <div style="flex:0 0 44px;font-size:12px;font-weight:600;color:#4A5568;padding-top:2px;">L3</div>
+        <div style="flex:1 1 200px;min-width:0;">
+          <div style="font-size:13px;font-weight:600;">DHT（KRPC ping）　<span style="font-size:11.5px;font-weight:400;color:#6B7280;">4 个节点</span></div>
+          <div style="font-size:12px;color:#6B7280;line-height:1.5;margin-top:2px;">磁力链接靠它找 peer。同样以“有一个回应”为准。</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="font-size:13.5px;font-weight:600;margin:16px 0 10px;">四种结论的落点</div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;box-sizing:border-box;">
+
+      <div style="flex:1 1 240px;min-width:0;padding:10px 12px;border-radius:12px;background:rgba(82,196,26,0.10);border:1px solid rgba(82,196,26,0.28);box-sizing:border-box;">
+        <div style="font-size:12.5px;font-weight:600;color:#2F7A0F;">OPEN　通路是开的</div>
+        <div style="font-size:12px;color:#4A5568;line-height:1.55;margin-top:3px;">L2、L3 都有回应，且本机不在 NAT 后。还慢就是种子没人做种。</div>
+      </div>
+
+      <div style="flex:1 1 240px;min-width:0;padding:10px 12px;border-radius:12px;background:rgba(250,173,20,0.12);border:1px solid rgba(250,173,20,0.35);box-sizing:border-box;">
+        <div style="font-size:12.5px;font-weight:600;color:#8A5A00;">THROTTLED　通，但你在 NAT 后面</div>
+        <div style="font-size:12px;color:#4A5568;line-height:1.55;margin-top:3px;">你遇到的“能跑但慢”就落这里。没有公网 IP，对端连不进来，上行回报被 choke，下载趴低位。</div>
+      </div>
+
+      <div style="flex:1 1 240px;min-width:0;padding:10px 12px;border-radius:12px;background:rgba(234,102,104,0.10);border:1px solid rgba(234,102,104,0.30);box-sizing:border-box;">
+        <div style="font-size:12.5px;font-weight:600;color:#A33A3C;">BLOCKED　两层全没回</div>
+        <div style="font-size:12px;color:#4A5568;line-height:1.55;margin-top:3px;">也可能只是这会儿 UDP 整体出不去（网关限了非 53 端口），不一定是针对 BT 的封禁。</div>
+      </div>
+
+      <div style="flex:1 1 240px;min-width:0;padding:10px 12px;border-radius:12px;background:rgba(139,200,234,0.16);border:1px solid rgba(139,200,234,0.40);box-sizing:border-box;">
+        <div style="font-size:12.5px;font-weight:600;color:#1F6A8F;">TRACKER / DHT 单侧挂</div>
+        <div style="font-size:12px;color:#4A5568;line-height:1.55;margin-top:3px;">只剩一侧通：磁力链接能用但 .torrent 拿不到 peer，或者反过来。先过十分钟复测一次。</div>
+      </div>
+
+    </div>
+
+    <div style="font-size:13.5px;font-weight:600;margin:18px 0 10px;">会话复用：验证码只在“没有会话”时才要</div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;box-sizing:border-box;">
+
+      <div style="flex:1 1 150px;min-width:0;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,0.025);border:1px solid rgba(0,0,0,0.08);box-sizing:border-box;">
+        <div style="font-size:11.5px;color:#6B7280;">第 1 次查询</div>
+        <div style="font-size:13px;font-weight:600;margin-top:3px;">完整登录一轮</div>
+        <div style="font-size:12px;color:#4A5568;line-height:1.55;margin-top:3px;">可能要验证码。ddddocr 能认就自动，认不出落 captcha.png 让你手填。</div>
+      </div>
+
+      <div style="flex:1 1 150px;min-width:0;padding:10px 12px;border-radius:12px;background:rgba(139,200,234,0.16);border:1px solid rgba(139,200,234,0.40);box-sizing:border-box;">
+        <div style="font-size:11.5px;color:#1F6A8F;">登录成功即落盘</div>
+        <div style="font-size:13px;font-weight:600;margin-top:3px;">self_session.json</div>
+        <div style="font-size:12px;color:#4A5568;line-height:1.55;margin-top:3px;">只有 Cookie，权限 600，不含账号密码。随时可删。</div>
+      </div>
+
+      <div style="flex:1 1 150px;min-width:0;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,0.025);border:1px solid rgba(0,0,0,0.08);box-sizing:border-box;">
+        <div style="font-size:11.5px;color:#6B7280;">第 2 次起（6 小时内）</div>
+        <div style="font-size:13px;font-weight:600;margin-top:3px;">只打 1 次探针</div>
+        <div style="font-size:12px;color:#4A5568;line-height:1.55;margin-top:3px;">getonline.do 返回 errcode 0，直接出结果 —— 整条登录链路都不走，所以没有验证码。</div>
+      </div>
+
+      <div style="flex:1 1 150px;min-width:0;padding:10px 12px;border-radius:12px;background:rgba(234,102,104,0.08);border:1px solid rgba(234,102,104,0.24);box-sizing:border-box;">
+        <div style="font-size:11.5px;color:#A33A3C;">探针说会话死了</div>
+        <div style="font-size:13px;font-weight:600;margin-top:3px;">删掉旧 Cookie 再登录</div>
+        <div style="font-size:12px;color:#4A5568;line-height:1.55;margin-top:3px;">不删的话每次都会先白试一次，看起来像“查询变慢了”。</div>
+      </div>
+
+    </div>
+
+    <div style="font-size:11.5px;color:#6B7280;line-height:1.6;margin-top:12px;">依据 v9.21 实际代码逻辑绘制：判定顺序来自 magnet_probe()，会话分支来自 AnonymousSelf.run()。探测只验出站连通性，测不出限速。</div>
+
+  </div>
+</div>
+</html>

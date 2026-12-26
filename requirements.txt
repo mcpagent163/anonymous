@@ -1,0 +1,7 @@
+# 匿名者 · 上网助手 v9.24 运行依赖
+# 建议在独立虚拟环境安装：python -m pip install -r requirements.txt
+requests>=2.28,<3
+pystray>=0.19.5
+Pillow>=9.0
+cryptography>=41
+psutil>=5.9

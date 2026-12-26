@@ -1,0 +1,50 @@
+# Python 缓存 / 构建产物
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# 运行期日志与诊断（可能含主机名/IP/MAC/路径/响应片段）
+*.log
+startup_error.txt
+detect_report.txt
+诊断包_*.txt
+diagnosis*.txt
+session_report.txt
+debug/
+
+# 本机凭据、密钥、账号库与会话（绝不提交）
+cred.txt
+cred.dp
+cred.txt.*
+cred.dp.*
+cred.*.tmp
+credentials.dat*
+accounts.dat*
+self_session.json
+.env
+.env.*
+
+# 本机运行状态
+settings.json
+traffic.json
+geo_cache.json
+panel.pid
+quit.flag
+*.pid
+*.tmp
+
+# v9.25 Wi-Fi Guard：本地配置可能含 Wi-Fi 密码，只提交 example；known_aps 是个人可信 AP 记录
+engines/shifu/wifi_guard.json
+wifi_guard.json
+known_aps.json
+known_aps.json.tmp
+known_aps.json.bak
+wifi_guard.json.tmp
+
+# 本地测试依赖
+.testdeps/
+.venv/
+venv/

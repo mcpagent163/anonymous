@@ -1,0 +1,32 @@
+匿名者 · 上网助手  v9.33 校验清单（开机未就绪不算失败 / 已连目标网不重连 / 在线粘性 / 倒计时节流可取消）
+==============================================================================
+生成时间：2026-12-19
+
+文件                              MD5                                 字节
+------------------------------------------------------------------------------
+启动.cmd                          b1c7b324ca0da3f7da6dcfac1c6d7fee        30329
+启动.vbs                          4c5f1dfc8485d12237e3f5ba52a5006a        3380
+AnonymousAuth.py                  c4e7f825e84da85b41a38a377754d323        326537
+AnonymousPanel.py                 a2e08a47ca017245b876ffa52e246cf3        252617
+AnonymousTUI.py                   4fd7a7129eaf2f986817dc993a810f97        14901
+AnonymousTraffic.py               70af6d22eff157b532ab2687f31eaf8a        22527
+AnonymousSelf.py                  12fb13e2a713abc8e721dd1f22f4abf8        52728
+wifi_guard.py                     c7809cfcc0855f0ba2c40597517dd77c        72514
+ui_themes.py                      de6f1651fd86168a57abfb4fa9c52edb        5847
+ui_effects.py                     e024e8bc937281487b80cd111c72d517        8852
+engines/srun/SrunCore.py          6cf2bf6bb7c3ba712a08a5901d63cf4a        58558
+engines/srun/SrunAuth.py          9b2d9bd4fa5cbe2ec473f559727e48c7        67500
+engines/shifu/ShifuAuth.py        f6317a60b84941522d1364893f4ffba2        345902
+skull.ico                         ccb7600419083c2869f794169b3f2b13        6558
+
+启动.cmd 行数：840（GBK/GB18030 + CRLF）
+石斧引擎版本：v6.15（ShifuAuth.py）
+深澜核版本：v9.17（SrunCore.py）；旧入口：v1.3（SrunAuth.py）
+运行依赖：requests pystray pillow cryptography psutil（见 requirements.txt）
+新增设置（engines/shifu/config.ini）：tls_verify=1 / allow_query_password=0 / allow_cross_host_login=0
+Wi-Fi Guard：失败不阻断在线检测/Portal 登录；Portal 确认可直接认证当前 Wi-Fi，无需预先绑定 target_ssids
+三主题：config.ini [ui] theme=original（原黑护眼，默认）/ event_horizon（液态玻璃·黑洞粒子）/ aurora_obsidian（极光·曜石侧栏仪表盘）
+编码约定：.py/.md/.ini 为 UTF-8；启动.cmd、启动.vbs、使用说明.txt、校验清单.txt 保持 GB18030
+自测：v9.33 加固/DNS未就绪/倒计时取消/全量分页/匿名别名/账号成对/自助接口回归 18 PASS / wifi_guard 31 PASS（含未就绪不重连、倒计时5s节流）/ GUI冒烟全过；py_compile 全部通过
+说明：本清单列 14 个核心文件（原 11 个 + wifi_guard.py/ui_themes.py/ui_effects.py）；tests/、README、requirements.txt、开源发布注意事项.md、example json 为附带发行文件
+原始 v9.23 ZIP 未被修改；正式开源前请按 开源发布注意事项.md 复核许可证、第三方数据、隐私与真实环境回归

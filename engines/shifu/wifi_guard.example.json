@@ -1,0 +1,21 @@
+{
+  "_comment": "复制为 wifi_guard.json 后填写；含 Wi-Fi 密码的文件不要提交到 Git 或发到网上",
+  "target_ssids": [],
+  "ssid_auto_keywords": ["campus", "edu", "student", "dorm", "wlan", "school"],
+  "reject_visual_clone": true,
+  "interface": "",
+  "wifi_password": "",
+  "reject_untrusted_ap": true,
+  "allow_first_time": true,
+  "ap_score_weights": {"rssi": 0.4, "band": 0.2, "trust": 0.4},
+  "max_ap_attempts": 3,
+  "disable_autoswitch": true,
+  "portal_delay_seconds": 25,
+  "probe_url": "http://connect.rom.miui.com/generate_204",
+  "engine": "auto",
+  "whitelist_file": "known_aps.json",
+  "backoff_seconds": [10, 20, 40, 60],
+  "wifi_connect_timeout": 20,
+  "portal_timeout": 6,
+  "prefer_campus_when_online": true
+}
