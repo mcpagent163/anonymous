@@ -5,6 +5,15 @@
 
 当前版本：**匿名者  / 石斧引擎 v6.15**  
 详细操作手册：[docs/操作文档.md](docs/操作文档.md)
+<p align="center">
+  <a href="http://f7jvxj.bot-keep.xyz/">
+    <img src="docs/demo.png" alt="匿名者网络助手演示图" width="800">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://f7jvxj.bot-keep.xyz/">👉 点击查看在线演示</a>
+</p>
 
 ---
 
