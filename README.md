@@ -1,10 +1,16 @@
 # 匿名者 · 上网助手
 
+**简体中文** | [English](README.en.md)
+
 > 一个入口，先认网络，再认证。  
 > 面向 Windows 的校园网自动识别与认证工具：自动判断当前是 **石斧 / 中兴 ZX** 还是 **深澜 Srun**（并识别锐捷 ePortal 线索），拉起对应认证引擎；同时提供 Wi-Fi Guard 自动连接、多账号管理、石斧自助页只读查询套壳、三套界面主题与托盘后台保活。
 
-当前版本：**匿名者  / 石斧引擎 v6.15**  
-详细操作手册：[docs/操作文档.md](docs/操作文档.md)
+当前版本：**匿名者 v9.33 / 石斧引擎 v6.15**  
+详细操作手册：[docs/操作文档.md](docs/操作文档.md) · [English User Guide](docs/User-Guide.en.md)
+
+> [!IMPORTANT]
+> **禁止商用声明**：本项目采用 **PolyForm Noncommercial License 1.0.0**，仅限非商业用途。未经版权所有者单独书面许可，**禁止任何商业使用**，包括但不限于转售、倒卖、付费分发、商业部署、付费代认证/代运维、商业培训、捆绑进有偿产品或服务。完整条款见 [LICENSE](LICENSE)。
+
 <p align="center">
   <a href="http://f7jvxj.bot-keep.xyz/">
     <img src="docs/demo.png" alt="匿名者网络助手演示图" width="800">
@@ -14,6 +20,20 @@
 <p align="center">
   <a href="https://f7jvxj.bot-keep.xyz/">👉 点击查看在线演示</a>
 </p>
+
+---
+
+## 📥 下载最新版
+
+| 方式 | 获取地址 | 说明 |
+|---|---|---|
+| **混淆发行版（推荐普通用户）** | [GitHub Releases · Latest](https://github.com/mcpagent163/anonymous/releases/latest) | 下载 `AnonymousWiFiAssistant_v9.33_obfuscated.zip`，解压即用；不包含测试源码 |
+| **完整源码（开发者/审计）** | `git clone https://github.com/mcpagent163/anonymous.git` | 可读源码，含 `tests/` 回归测试 |
+| **校验值** | [Releases](https://github.com/mcpagent163/anonymous/releases/latest) 附件 `SHA256SUMS.txt` | 下载后建议核对压缩包 SHA-256 |
+
+> **关于混淆**：上传到 Releases 的压缩包为混淆构建——Python 模块经过局部标识符重命名、注释/文档字符串剥离、字面量提升，并以 zlib + Base85 封装为自解压模块；仓库内源码保持可读。混淆仅用于提高直接阅读和照搬门槛，**不是不可逆加密或安全边界**。发行版仍为 Python 源码级兼容，首次运行按提示安装依赖即可。
+>
+> 如果下载的是 `v9.33` 混淆包，版本号、功能与仓库 `main` 分支一致；若 Release 已更新到更高版本，请以 Releases 页面最新标签为准。
 
 ---
 
@@ -63,20 +83,21 @@
 
 ## 快速开始
 
-### 方式一：下载发行包（普通用户）
+### 方式一：下载混淆发行包（普通用户）
 
-1. 下载并解压发行包到**固定目录**，例如 `D:\WIfibrom`。
-2. 确保系统已安装 Python 3.10+ 且加入 PATH。
-3. 双击目录里的 `启动.cmd`（或 `启动.vbs`）。首次启动会检查依赖并拉起面板。
-4. 按下方「首次使用」完成账号、认证引擎、Wi-Fi SSID 设置。
+1. 打开 [Releases · Latest](https://github.com/mcpagent163/anonymous/releases/latest)，下载 `AnonymousWiFiAssistant_v9.33_obfuscated.zip`（或最新版本附件）与 `SHA256SUMS.txt`。
+2. 校验 SHA-256 后解压到**固定目录**，例如 `D:\WIfibrom`。
+3. 确保系统已安装 Python 3.10+ 且加入 PATH。
+4. 双击目录里的 `启动.cmd`（或 `启动.vbs`）。首次启动会检查依赖并拉起面板。
+5. 按下方「首次使用」完成账号、认证引擎、Wi-Fi SSID 设置。
 
 > 不要从 `backup_v*` 备份目录启动，否则运行的是旧版本。更新后请完全退出旧托盘进程再启动新目录。
 
 ### 方式二：源码运行（开发者）
 
 ```powershell
-git clone https://github.com/mcpagent163/anonymous-wifi-assistant.git
-cd anonymous-wifi-assistant
+git clone https://github.com/mcpagent163/anonymous.git
+cd anonymous
 py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
@@ -113,7 +134,7 @@ python AnonymousAuth.py --gui
 | 外观主题 | 面板顶部/设置 | 三主题即时切换并写入配置 |
 | 隐私模式 | 面板设置 | 日志与界面显示打码 |
 
-更完整的界面说明、配置项、故障排查见 **[docs/操作文档.md](docs/操作文档.md)**。
+更完整的界面说明、配置项、故障排查见 **[docs/操作文档.md](docs/操作文档.md)**（[English](docs/User-Guide.en.md)）。
 
 ## 自助查询助手
 
@@ -136,7 +157,7 @@ python AnonymousAuth.py --gui
 ## 目录结构
 
 ```text
-anonymous-wifi-assistant/
+anonymous/
 ├─ AnonymousAuth.py            # 识别/配置/隐私/加密与入口
 ├─ AnonymousPanel.py           # Tk 主面板（三主题）、自助查询助手、Wi-Fi 首次选择
 ├─ AnonymousSelf.py            # 石斧自助只读查询、全量上网清单、展示别名
@@ -151,8 +172,11 @@ anonymous-wifi-assistant/
 │  ├─ srun/SrunCore.py / SrunAuth.py  # 深澜 Srun 认证
 │  └─ srun/config.ini
 ├─ tests/                      # 加固/自助/Wi-Fi Guard/GUI 回归测试
-├─ docs/操作文档.md            # 完整操作手册
+├─ docs/操作文档.md            # 中文完整操作手册
+├─ docs/User-Guide.en.md       # English User Guide
 ├─ docs/版本历史与排障笔记.md  # 历史变更与详细排障记录
+├─ README.en.md                # English README
+├─ LICENSE                     # PolyForm Noncommercial License 1.0.0（禁止商用）
 ├─ 使用说明.txt / 功能矩阵.md
 ├─ 启动.cmd / 启动.vbs
 ├─ requirements.txt
@@ -202,7 +226,7 @@ python tests\test_theme_gui.py      # 三主题与托盘关闭协议 GUI 冒烟
 python AnonymousSelf.py --selftest  # 自助模块自检
 ```
 
-当前版本回归基线：`test_hardening` 18 项、`test_wifi_guard` 31 项、GUI 冒烟全过；`AnonymousSelf --selftest` 38 PASS / 0 FAIL。
+当前版本回归基线：`test_hardening` 18 项、`test_wifi_guard` 31 项、GUI 冒烟全过；`AnonymousSelf --selftest` 38 PASS / 0 FAIL。混淆发行版另经自检与回归冒烟验证。
 
 ## 安全与隐私说明
 
@@ -212,6 +236,20 @@ python AnonymousSelf.py --selftest  # 自助模块自检
 - 请只用于你本人有权使用的校园网账号与网络，遵守所在学校网络管理规定。
 - 详细发布注意事项见 [开源发布注意事项.md](开源发布注意事项.md)。
 
+## 许可与禁止商用
+
+本项目采用 **PolyForm Noncommercial License 1.0.0**（[完整英文条款 LICENSE](LICENSE)）。
+
+- **允许**：任何非商业目的，包括个人学习、研究、实验、测试、私人娱乐、兴趣项目，以及慈善组织、教育机构、公共研究机构等非商业使用。
+- **禁止未经版权所有者单独书面许可的任何商业使用**，包括但不限于：
+  - 出售、转售、倒卖本软件或其修改版、衍生版；
+  - 付费分发、付费下载、会员专享、付费网盘/资源站打包；
+  - 将本软件用于商业部署、商业代认证、付费代运维、商业培训或商业咨询服务；
+  - 将本软件整体或部分捆绑进有偿产品、商业服务或广告变现产品；
+  - 以其他直接或间接获取商业利益的方式使用。
+- 再分发时必须保留本许可条款或官方许可 URL，以及 `Required Notice` 版权声明。
+- 商业授权请联系版权所有者（GitHub：[@mcpagent163](https://github.com/mcpagent163)）取得单独书面许可。本段为中文摘要，若与 [LICENSE](LICENSE) 英文正式条款冲突，以正式条款为准。
+
 ## 版本要点
 
 - **v9.33**：Wi-Fi 未就绪不再误判失败/不重连；DNS 解析失败快速重试不进退避；在线粘性；倒计时日志 5 秒节流与旧倒计时取消；手动重连跳过 Guard。
@@ -220,5 +258,6 @@ python AnonymousSelf.py --selftest  # 自助模块自检
 - **v9.30**：自助登录密码按石斧网页同款 MD5 摘要提交；错误分类修正。
 - **v9.29**：点 X 隐藏到托盘继续保活；已登录未下线也能直启引擎保活；SSID 选择确认修复。
 - **v9.28**：首次运行选 SSID；有线忽略自动 Wi-Fi；自助查询助手新界面。
-   **v4.0.0**：实现了第一个ap网络探测扫描与登录
+- **v4.0.0**：实现了第一个 AP 网络探测扫描与登录。
+
 完整历史见 [docs/版本历史与排障笔记.md](docs/版本历史与排障笔记.md)。
