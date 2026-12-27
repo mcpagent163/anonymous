@@ -11,14 +11,9 @@
 > [!IMPORTANT]
 > **禁止商用声明**：本项目采用 **PolyForm Noncommercial License 1.0.0**，仅限非商业用途。未经版权所有者单独书面许可，**禁止任何商业使用**，包括但不限于转售、倒卖、付费分发、商业部署、付费代认证/代运维、商业培训、捆绑进有偿产品或服务。完整条款见 [LICENSE](LICENSE)。
 
-<p align="center">
-  <a href="http://f7jvxj.bot-keep.xyz/">
-    <img src="docs/demo.png" alt="匿名者网络助手演示图" width="800">
-  </a>
-</p>
 
 <p align="center">
-  <a href="https://f7jvxj.bot-keep.xyz/">👉 点击查看在线演示</a>
+  <a href="https://f7jvxj.bot-keep.xyz/">👉 点击查看在线沙盒</a>
 </p>
 
 ---
@@ -259,5 +254,5 @@ python AnonymousSelf.py --selftest  # 自助模块自检
 - **v9.29**：点 X 隐藏到托盘继续保活；已登录未下线也能直启引擎保活；SSID 选择确认修复。
 - **v9.28**：首次运行选 SSID；有线忽略自动 Wi-Fi；自助查询助手新界面。
 - **v4.0.0**：实现了第一个 AP 网络探测扫描与登录。
-
+- **v3.0.0**
 完整历史见 [docs/版本历史与排障笔记.md](docs/版本历史与排障笔记.md)。
